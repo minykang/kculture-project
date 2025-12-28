@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/kculture?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul&allowPublicKeyRetrieval=true
+    username: miny
+    password: inhaEEE!2025
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # 처음 한 번만 update, 이후는 none 권장
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  cache:
+    type: caffeine
+
+caffeine:
+  spec: maximumSize=2000,expireAfterWrite=15m
+
+management:
+  endpoints.web.exposure.include: "health,env"
+  endpoint.health.show-details: always
+
+
+app:
+  reco:
+    default-radius: 2000   # m
+    topk: 5
+    weight:
+      naverRank: 0.6
+      distance: 0.2
+      taste: 0.2
+
+
+sync:
+  enabled: false
+
+cloud:
+  aws:
+    region:
+      static: ap-northeast-2
+    s3:
+      bucket: kculture-media-dev-9962
+

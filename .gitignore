@@ -1,0 +1,13 @@
+# Frontend (React)
+kculture-frontend/node_modules/
+kculture-frontend/build/
+kculture-frontend/dist/
+kculture-frontend/.env
+
+# Backend (Spring Boot)
+kculture/.gradle/
+kculture/build/
+kculture/out/
+kculture/bin/
+kculture/*.iml
+kculture/.env
